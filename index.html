@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aslzoda kelin liboslari — Denov</title>
 <meta name="description" content="Kelin libosi to'liq paket bilan — 1&nbsp;000&nbsp;000 so'mdan. Denov Yangi bozorida yangi ochilgan Aslzoda saloni, 80-do'kon.">
-<link rel="icon" href="rasmlar/00-logo.png">
+<link rel="icon" type="image/png" sizes="32x32" href="rasmlar/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="rasmlar/favicon-192.png">
+<link rel="apple-touch-icon" href="rasmlar/apple-touch-icon.png">
+<meta name="theme-color" content="#2A2421">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
@@ -111,7 +114,7 @@
   /* Har bir rasm ostida Aslzoda logosi */
   .logoli{position:relative;display:block}
   .logoli > img{display:block}
-  .logoli::after{content:"";position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;background:var(--krem) url("rasmlar/00-logo.png") center/86% no-repeat;box-shadow:0 2px 8px rgba(0,0,0,.18);pointer-events:none}
+  .logoli::after{content:"";position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;background:var(--krem) url("rasmlar/00-logo-kichik.png") center/86% no-repeat;box-shadow:0 2px 8px rgba(0,0,0,.18);pointer-events:none}
   .item .logoli::after{bottom:10px}
 
   /* 5. Natija */
@@ -178,13 +181,38 @@
   .pastki a{color:#E9DFCF;text-decoration:none}
   .pastki .qator{display:flex;align-items:center;gap:8px}
   .pastki svg{width:16px;height:16px;color:#C9A46A;flex:none}
+  .pastki .qator{min-height:44px}
+  .pastki .qator a{display:inline-flex;align-items:center;min-height:44px}
+  .pastki .malumot{display:grid;gap:4px;flex:1 1 280px}
+  .xarita{flex:1 1 320px;min-width:0}
+  .xarita iframe{display:block;width:100%;height:240px;border:0;border-radius:14px;background:#3a322e}
+  .xarita a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;font-weight:600;color:#E9C48A}
+
+  /* Telefonda pastda doim turadigan panel */
+  .pastki-panel{display:none}
+  @media (max-width:768px){
+    .pastki-panel{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(42,36,33,.96);box-shadow:0 -4px 16px rgba(0,0,0,.18)}
+    .pastki-panel a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;color:#fff}
+    .pastki-panel svg{width:20px;height:20px}
+    .pastki-panel .p-tel{background:var(--oltin)}
+    .pastki-panel .p-tg{background:#2A8BD0}
+    body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  }
 
   @media (max-width:600px){
     section{padding:64px 0}
+    header .tel{min-width:44px;min-height:44px;justify-content:center}
     header .tel span{display:none}
+    header .tel svg{width:22px;height:22px}
     .brand span{font-size:20px}
-    .btn{width:100%;justify-content:center}
-    h2{font-size:32px}
+    .btn{width:100%;justify-content:center;padding:16px 20px;text-align:center}
+    h2{font-size:30px;overflow-wrap:anywhere}
+    .hero h1{font-size:34px}
+    blockquote{padding:22px 20px 20px}
+    blockquote p{font-size:22px}
+    .paket{grid-template-columns:1fr}
+    .darvoza figcaption{font-size:15px;right:58px}
+    .pastki .wrap{flex-direction:column;align-items:stretch}
   }
 </style>
 </head>
@@ -208,7 +236,8 @@
     <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-qoshtirnoq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7H6a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2v1a3 3 0 0 1-3 3M20 7h-4a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2v1a3 3 0 0 1-3 3"/></symbol>
     <symbol id="i-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></symbol>
-    <symbol id="i-soat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.5L2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.6.1 1.8-.7l3.2-15.2c.2-1-.8-1.8-1.9-1.5z"/><path d="M7.5 14l10-7.5-7.7 9.2"/></symbol>
+    <symbol id="i-soat"viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-libos" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 6c0 4 2 7 6 7s6-3 6-7"/><path d="M26 6l-5 4 4 10-3 6h20l-3-6 4-10-5-4"/><path d="M22 26c-4 10-9 22-12 32h44c-3-10-8-22-12-32"/></symbol>
     <symbol id="i-kostyum" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6h16l8 6v46H16V12z"/><path d="M24 6l8 16 8-16"/><path d="M29 14l3 4 3-4"/><path d="M32 22v30"/><circle cx="32" cy="34" r="1" fill="currentColor"/><circle cx="32" cy="42" r="1" fill="currentColor"/><path d="M40 30h4"/></symbol>
   </defs>
@@ -217,7 +246,7 @@
 <header>
   <div class="wrap">
     <a class="brand" href="#">
-      <img src="rasmlar/00-logo.png" alt="Aslzoda logo">
+      <img src="rasmlar/00-logo-kichik.png" alt="Aslzoda logo" width="44" height="44">
       <span>ASLZODA</span>
     </a>
     <a class="tel" href="tel:+998881195009"><svg><use href="#i-tel"/></svg><span>+998 88 119 50 09</span></a>
@@ -258,27 +287,27 @@
     <h2>Bitta paket — to'yning hamma kuni uchun</h2>
     <div class="paket">
       <div class="item">
-        <img src="rasmlar/03-kelin-libosi.jpg" alt="Manekendagi oq kelin libosi" loading="lazy">
+        <img src="rasmlar/03-kelin-libosi.jpg" alt="Manekendagi oq kelin libosi" loading="lazy" decoding="async">
         <p><b>Kelin libosi</b> — siz tanlagan asosiy libos.</p>
       </div>
       <div class="item">
-        <img src="rasmlar/04-zags-libosi.jpg" alt="Aslzoda do'konida oltin ilgichlardagi oq liboslar" loading="lazy">
+        <img src="rasmlar/04-zags-libosi.jpg" alt="Aslzoda do'konida oltin ilgichlardagi oq liboslar" loading="lazy" decoding="async">
         <p><b>ZAGS uchun ikkinchi libos</b> — so'rasangiz, bepul.</p>
       </div>
       <div class="item">
-        <img src="rasmlar/05-milliy-ansambl.jpg" alt="Manekendagi milliy ansambl" loading="lazy">
+        <img src="rasmlar/05-milliy-ansambl.jpg" alt="Manekendagi milliy ansambl" loading="lazy" decoding="async">
         <p><b>Qizlar bazmi (choydash) uchun 3 tagacha ansambl.</b></p>
       </div>
       <div class="item">
-        <img src="rasmlar/06-kuyov-kostyumi.jpg" alt="Kuyov qora kostyum-shimda" loading="lazy">
+        <img src="rasmlar/06-kuyov-kostyumi.jpg" alt="Kuyov qora kostyum-shimda" loading="lazy" decoding="async">
         <p><b>Kuyov uchun 2 tagacha kostyum-shim.</b></p>
       </div>
       <div class="item">
-        <img src="rasmlar/07-aksessuarlar.jpg" alt="Oq kelin toji va sirg&#39;alar" loading="lazy">
+        <img src="rasmlar/07-aksessuarlar.jpg" alt="Oq kelin toji va sirg&#39;alar" loading="lazy" decoding="async">
         <p><b>Aksessuarlar:</b> bolero, obrich, fata, korona (toj), diadema va boshqalar.</p>
       </div>
       <div class="item">
-        <img src="rasmlar/17-gozallik-saloni.jpg" alt="Salonchi kelin sochini bezamoqda" loading="lazy">
+        <img src="rasmlar/17-gozallik-saloni.jpg" alt="Salonchi kelin sochini bezamoqda" loading="lazy" decoding="async">
         <p><b>Go'zallik saloni</b> — ko'p paketlarda sovg'a.</p>
       </div>
     </div>
@@ -304,9 +333,9 @@
         <div class="sabab"><svg><use href="#i-joy"/></svg><p><b>Yo'l ustida.</b> Denov Yangi bozori (Habib bozor ham shu yerda) Surxondaryo viloyatining barcha tumanlaridan keladiganlar uchun yo'l ustida. To'y bozorligini qilib, libosni ham shu bozordan olasiz.</p></div>
       </div>
       <div class="nega-rasmlar">
-        <img class="keng" src="rasmlar/08-tikuvchi-qollar.jpg" alt="Libos tikayotgan qo'llar" loading="lazy">
-        <img class="tik" src="rasmlar/09-dokon-yuzi.jpg" alt="Aslzoda do'koni, 80-do'kon" loading="lazy">
-        <figure class="tik darvoza logoli"><img src="rasmlar/09-yangi-bozor-darvoza.jpg" alt="Denov savdo majmuasi darvozasi" loading="lazy"><figcaption>Denov savdo majmuasi darvozasi</figcaption></figure>
+        <img class="keng" src="rasmlar/08-tikuvchi-qollar.jpg" alt="Libos tikayotgan qo'llar" loading="lazy" decoding="async">
+        <img class="tik" src="rasmlar/09-dokon-yuzi.jpg" alt="Aslzoda do'koni, 80-do'kon" loading="lazy" decoding="async">
+        <figure class="tik darvoza logoli"><img src="rasmlar/09-yangi-bozor-darvoza.jpg" alt="Denov savdo majmuasi darvozasi" loading="lazy" decoding="async"><figcaption>Denov savdo majmuasi darvozasi</figcaption></figure>
       </div>
     </div>
   </div>
@@ -317,14 +346,14 @@
   <div class="wrap">
     <h2>Aslzoda liboslari</h2>
     <div class="galereya">
-      <img src="rasmlar/10-natija-pushti.jpg" alt="Manekendagi pushti milliy libos" loading="lazy">
-      <img src="rasmlar/11-natija-qizil.jpg" alt="Manekendagi qizil milliy libos" loading="lazy">
-      <img src="rasmlar/12-natija-sariq.jpg" alt="Manekendagi sariq milliy libos" loading="lazy">
-      <img src="rasmlar/18-natija-kok.jpg" alt="Manekendagi ko&#39;k milliy libos" loading="lazy">
-      <img src="rasmlar/19-natija-sode-kelin.jpg" alt="Manekendagi oq kelin libosi, toj bilan" loading="lazy">
-      <img src="rasmlar/13-natija-oq.jpg" alt="Manekendagi oq kelin libosi" loading="lazy">
-      <img src="rasmlar/20-natija-marvarid.jpg" alt="Manekendagi oq kelin libosi" loading="lazy">
-      <img src="rasmlar/14-natija-hijob.jpg" alt="Manekendagi hijobli kelin libosi" loading="lazy">
+      <img src="rasmlar/10-natija-pushti.jpg" alt="Manekendagi pushti milliy libos" loading="lazy" decoding="async">
+      <img src="rasmlar/11-natija-qizil.jpg" alt="Manekendagi qizil milliy libos" loading="lazy" decoding="async">
+      <img src="rasmlar/12-natija-sariq.jpg" alt="Manekendagi sariq milliy libos" loading="lazy" decoding="async">
+      <img src="rasmlar/18-natija-kok.jpg" alt="Manekendagi ko&#39;k milliy libos" loading="lazy" decoding="async">
+      <img src="rasmlar/19-natija-sode-kelin.jpg" alt="Manekendagi oq kelin libosi, toj bilan" loading="lazy" decoding="async">
+      <img src="rasmlar/13-natija-oq.jpg" alt="Manekendagi oq kelin libosi" loading="lazy" decoding="async">
+      <img src="rasmlar/20-natija-marvarid.jpg" alt="Manekendagi oq kelin libosi" loading="lazy" decoding="async">
+      <img src="rasmlar/14-natija-hijob.jpg" alt="Manekendagi hijobli kelin libosi" loading="lazy" decoding="async">
     </div>
     <div class="otzivlar">
       <blockquote>
@@ -364,7 +393,7 @@
       <div class="cta-row"><a class="btn js-ariza" href="#ariza">To'y sanamni band qilaman <svg><use href="#i-strelka"/></svg></a></div>
     </div>
     <div class="narx-rasm">
-      <img src="rasmlar/15-narx-liboslar.jpg" alt="Qator yangi oq kelin liboslari" loading="lazy">
+      <img src="rasmlar/15-narx-liboslar.jpg" alt="Qator yangi oq kelin liboslari" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -406,7 +435,7 @@
 <section class="ariza" id="ariza">
   <div class="wrap ariza-grid">
     <div class="ariza-rasm">
-      <img src="rasmlar/16-ariza.jpg" alt="Aslzoda saloni: qandil va ilgichlardagi kelin liboslari" loading="lazy">
+      <img src="rasmlar/16-ariza.jpg" alt="Aslzoda saloni: qandil va ilgichlardagi kelin liboslari" loading="lazy" decoding="async">
     </div>
     <div class="forma">
       <form id="arizaForma" novalidate>
@@ -433,13 +462,24 @@
 
 <footer class="pastki">
   <div class="wrap">
-    <img src="rasmlar/00-logo.png" alt="Aslzoda logo">
-    <div class="qator"><svg><use href="#i-joy"/></svg>Denov shahri, Yangi bozor, Denov savdo majmuasi darvozasi yonidagi 80-do'kon</div>
-    <div class="qator"><svg><use href="#i-soat"/></svg>Har kuni, 9:00 dan 18:00 gacha</div>
-    <div class="qator"><svg><use href="#i-tel"/></svg><a href="tel:+998881195009">+998 88 119 50 09</a></div>
-    <div class="qator"><svg><use href="#i-insta"/></svg><a href="https://www.instagram.com/aslzoda_denov/" target="_blank" rel="noopener">@aslzoda_denov</a></div>
+    <div class="malumot">
+      <img src="rasmlar/00-logo-kichik.png" alt="Aslzoda logo" width="64" height="64">
+      <div class="qator"><svg><use href="#i-joy"/></svg>Denov shahri, Yangi bozor, Denov savdo majmuasi darvozasi yonidagi 80-do'kon</div>
+      <div class="qator"><svg><use href="#i-soat"/></svg>Ish vaqti: har kuni, 9:00 dan 18:00 gacha</div>
+      <div class="qator"><svg><use href="#i-tel"/></svg><a href="tel:+998881195009">+998 88 119 50 09</a></div>
+      <div class="qator"><svg><use href="#i-insta"/></svg><a href="https://www.instagram.com/aslzoda_denov/" target="_blank" rel="noopener">Instagram: @aslzoda_denov</a></div>
+    </div>
+    <div class="xarita">
+      <iframe src="https://maps.google.com/maps?q=Denov%20Yangi%20bozor%2C%20Denov%2C%20Surxondaryo&z=16&output=embed" title="Aslzoda saloni xaritada" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <a href="https://www.google.com/maps/search/?api=1&query=Denov+Yangi+bozor" target="_blank" rel="noopener"><svg><use href="#i-joy"/></svg>Google xaritada ochish</a>
+    </div>
   </div>
 </footer>
+
+<nav class="pastki-panel" aria-label="Tez bog'lanish">
+  <a class="p-tel" href="tel:+998881195009"><svg><use href="#i-tel"/></svg>Qo'ng'iroq</a>
+  <a class="p-tg" href="https://t.me/+998881195009" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram</a>
+</nav>
 
 <script>
   // Har bir rasm ostiga Aslzoda logosi (sarlavha va pastki qismdagi logodan tashqari)
