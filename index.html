@@ -160,6 +160,10 @@
   input{width:100%;font:inherit;font-size:16px;color:var(--qora);background:var(--krem);border:1.5px solid var(--chiziq);border-radius:12px;padding:14px 16px;margin-bottom:18px;outline:none;transition:border-color .2s}
   input:focus{border-color:var(--oltin)}
   .forma .btn{width:100%;justify-content:center;margin-top:6px}
+  .forma .btn:disabled{opacity:.6;cursor:wait}
+  .forma-xabar{margin:14px 0 0;font-size:15px;font-weight:600;text-align:center;min-height:1.4em}
+  .forma-xabar.ok{color:#3F7A4A}
+  .forma-xabar.xato{color:#B4483C}
   .rahmat{display:none}
   .rahmat.show{display:block}
   .rahmat .belgi{width:56px;height:56px;color:var(--oltin);margin-bottom:14px}
@@ -415,6 +419,7 @@
         <label for="sana">To'y sanangiz</label>
         <input id="sana" name="sana" type="date">
         <button class="btn" type="submit">To'y sanamni band qilaman <svg><use href="#i-strelka"/></svg></button>
+        <p class="forma-xabar" id="formaXabar" role="status" aria-live="polite"></p>
       </form>
       <div class="rahmat" id="rahmat" role="status">
         <svg class="belgi"><use href="#i-check"/></svg>
@@ -466,19 +471,48 @@
     tel.value = '+998 ' + p.join(' ');
   });
 
-  // Forma hozircha faqat ko'rinish: ma'lumot hech qayerga yuborilmaydi.
-  // Keyingi darsda jadvalga ulanadi.
-  document.getElementById('arizaForma').addEventListener('submit', function(e){
+  // Ariza Google Sheets'ga ("Biznes raqamlari" → "Lidlar") yuboriladi
+  var JADVAL_URL = 'https://script.google.com/macros/s/AKfycbyjQarCFvKLTl8FgOO41RdUvzK-Ca1JDqztWZm1auaZMmC9-06jASeqWYUNYipU8sd2/exec';
+  var forma = document.getElementById('arizaForma');
+  var xabar = document.getElementById('formaXabar');
+  var tugma = forma.querySelector('button[type="submit"]');
+
+  function xabarKorsat(matn, turi){
+    xabar.textContent = matn;
+    xabar.className = 'forma-xabar ' + (turi || '');
+  }
+
+  forma.addEventListener('submit', function(e){
     e.preventDefault();
     var ism = document.getElementById('ism');
+    var sana = document.getElementById('sana');
     var raqam = tel.value.replace(/\D/g,'');
     var xato = false;
     ism.style.borderColor = ''; tel.style.borderColor = '';
+    xabarKorsat('');
     if (!ism.value.trim()) { ism.style.borderColor = '#B4483C'; xato = true; }
-    if (raqam.length !== 12) { tel.style.borderColor = '#B4483C'; xato = true; }
-    if (xato) return;
-    this.style.display = 'none';
-    document.getElementById('rahmat').classList.add('show');
+    if (raqam.indexOf('998') !== 0 || raqam.length !== 12) { tel.style.borderColor = '#B4483C'; xato = true; }
+    if (xato) { xabarKorsat("Ismingizni va +998 bilan boshlanadigan telefon raqamingizni to'liq yozing", 'xato'); return; }
+
+    if (!navigator.onLine) { xabarKorsat("Internetni tekshirib, qayta urinib ko'ring", 'xato'); return; }
+
+    var malumot = new URLSearchParams();
+    malumot.append('ism', ism.value.trim());
+    malumot.append('telefon', '+' + raqam.slice(0,3) + ' ' + raqam.slice(3,5) + ' ' + raqam.slice(5,8) + ' ' + raqam.slice(8,10) + ' ' + raqam.slice(10,12));
+    malumot.append('izoh', sana.value ? "To'y sanasi: " + sana.value.split('-').reverse().join('.') : '');
+
+    tugma.disabled = true;
+    xabarKorsat('Yuborilmoqda...');
+    fetch(JADVAL_URL, { method: 'POST', mode: 'no-cors', body: malumot })
+      .then(function(){
+        forma.reset();
+        tel.value = '';
+        xabarKorsat("Rahmat! Tez orada bog'lanamiz", 'ok');
+      })
+      .catch(function(){
+        xabarKorsat("Internetni tekshirib, qayta urinib ko'ring", 'xato');
+      })
+      .then(function(){ tugma.disabled = false; });
   });
 </script>
 </body>
