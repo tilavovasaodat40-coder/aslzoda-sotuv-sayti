@@ -514,8 +514,8 @@
     tel.value = '+998 ' + p.join(' ');
   });
 
-  // Ariza Google Sheets'ga ("Biznes raqamlari" → "Lidlar") yuboriladi
-  var JADVAL_URL = 'https://script.google.com/macros/s/AKfycbyjQarCFvKLTl8FgOO41RdUvzK-Ca1JDqztWZm1auaZMmC9-06jASeqWYUNYipU8sd2/exec';
+  // Ariza CRM webhook orqali serverga yuboriladi (u jadvalga yozadi va Telegram guruhga xabar beradi)
+  var WEBHOOK_URL = 'https://mening-crm-production-bb7868ab.up.railway.app/webhook/d4d78290eb276ecbd01673c9c9bfd1ee';
   var forma = document.getElementById('arizaForma');
   var xabar = document.getElementById('formaXabar');
   var tugma = forma.querySelector('button[type="submit"]');
@@ -546,14 +546,15 @@
 
     tugma.disabled = true;
     xabarKorsat('Yuborilmoqda...');
-    fetch(JADVAL_URL, { method: 'POST', mode: 'no-cors', body: malumot })
+    fetch(WEBHOOK_URL, { method: 'POST', body: malumot })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok || !j.ok) throw new Error(j.xato || r.status); }); })
       .then(function(){
         forma.reset();
         tel.value = '';
         xabarKorsat("Rahmat! Tez orada bog'lanamiz", 'ok');
       })
       .catch(function(){
-        xabarKorsat("Internetni tekshirib, qayta urinib ko'ring", 'xato');
+        xabarKorsat("Yuborib bo'lmadi. Qayta urinib ko'ring yoki qo'ng'iroq qiling: +998 88 119 50 09", 'xato');
       })
       .then(function(){ tugma.disabled = false; });
   });
